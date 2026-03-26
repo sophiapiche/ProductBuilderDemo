@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-filled-square: #dbeafe;
+  --color-free-space: #fef3c7;
+  --color-winning-line: #86efac;
+
+  --animate-pulse-fast: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce-in: bounceIn 0.5s ease-out;
+
+  @keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
+
+body {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Ensure minimum touch target on bingo squares */
+@media (pointer: coarse) {
+  .grid button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Smooth screen transitions */
+#root > div {
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
